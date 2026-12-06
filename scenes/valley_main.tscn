@@ -1,0 +1,518 @@
+[gd_scene load_steps=34 format=3]
+
+[ext_resource type="Script" path="res://scripts/valley_main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://assets/models/valley_terrain.glb" id="2_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/deer_herd.gd" id="4_herd"]
+[ext_resource type="PackedScene" path="res://scenes/deer.tscn" id="5_deer"]
+[ext_resource type="PackedScene" path="res://assets/models/boulder_large.glb" id="8_b_lg"]
+[ext_resource type="PackedScene" path="res://assets/models/boulder_medium.glb" id="9_b_md"]
+[ext_resource type="PackedScene" path="res://scenes/tall_grass_patch.tscn" id="10_grass"]
+[ext_resource type="PackedScene" path="res://scenes/track_sign.tscn" id="11_track"]
+[ext_resource type="PackedScene" path="res://assets/models/camp_tent.glb" id="12_tent"]
+[ext_resource type="PackedScene" path="res://assets/models/trail_sign.glb" id="13_sign"]
+[ext_resource type="AudioStream" path="res://assets/audio/valley_ambience.ogg" id="14_amb"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="15_hud"]
+[ext_resource type="PackedScene" path="res://scenes/journal_ui.tscn" id="16_journal"]
+[ext_resource type="PackedScene" path="res://assets/models/jungle_water.glb" id="17_water"]
+[ext_resource type="Script" path="res://scripts/jungle_ecosystem.gd" id="18_eco"]
+[ext_resource type="PackedScene" path="res://scenes/map_overlay.tscn" id="19_map"]
+[ext_resource type="PackedScene" path="res://scenes/story_ui.tscn" id="20_story"]
+[ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="21_inv"]
+[ext_resource type="PackedScene" path="res://scenes/npc_ui.tscn" id="22_npcui"]
+[ext_resource type="Script" path="res://scripts/npc_character.gd" id="23_npc"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="24_inter"]
+[ext_resource type="Script" path="res://scripts/valley_wildlife.gd" id="25_wild"]
+[ext_resource type="PackedScene" path="res://assets/models/research_table.glb" id="26_table"]
+[ext_resource type="PackedScene" path="res://assets/models/supply_crate.glb" id="27_crate"]
+[ext_resource type="PackedScene" path="res://assets/models/research_board.glb" id="28_board"]
+[ext_resource type="PackedScene" path="res://assets/models/campfire_ring.glb" id="29_fire"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bridge.glb" id="30_bridge"]
+[ext_resource type="PackedScene" path="res://assets/models/stone_cairn.glb" id="31_cairn"]
+[ext_resource type="PackedScene" path="res://assets/models/banyan_ancient.glb" id="32_banyan"]
+[ext_resource type="PackedScene" path="res://assets/models/lookout_tower.glb" id="33_tower"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_1"]
+sky_top_color = Color(0.24, 0.46, 0.72, 1)
+sky_horizon_color = Color(0.86, 0.79, 0.65, 1)
+ground_bottom_color = Color(0.18, 0.22, 0.14, 1)
+ground_horizon_color = Color(0.55, 0.56, 0.44, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("SkyMat_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.35
+ambient_light_energy = 0.38
+fog_enabled = true
+fog_light_color = Color(0.85, 0.82, 0.72, 1)
+fog_density = 0.0042
+
+[sub_resource type="ParticleProcessMaterial" id="WindPartMat_1"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 3.5, 14)
+direction = Vector3(0.83, 0.08, -0.55)
+spread = 14.0
+initial_velocity_min = 1.6
+initial_velocity_max = 2.8
+gravity = Vector3(0, -0.05, 0)
+scale_min = 0.6
+scale_max = 1.2
+
+[sub_resource type="StandardMaterial3D" id="MoteMat_1"]
+transparency = 1
+albedo_color = Color(0.98, 0.94, 0.78, 0.55)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="MoteMesh_1"]
+material = SubResource("MoteMat_1")
+size = Vector2(0.06, 0.06)
+
+[node name="ValleyMain" type="Node3D" groups=["pf_scene"]]
+script = ExtResource("1_main")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.84, -0.25, 0.48, 0, 0.89, 0.46, -0.54, -0.39, 0.75, 0, 28, 0)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 0.95
+shadow_enabled = true
+directional_shadow_max_distance = 110.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="ValleyTerrain" parent="." instance=ExtResource("2_terrain")]
+
+[node name="JungleWater" parent="." instance=ExtResource("17_water")]
+
+[node name="JungleEcosystem" type="Node3D" parent="."]
+script = ExtResource("18_eco")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.182, 48.2)
+
+[node name="DeerHerd" type="Node3D" parent="." groups=["deer_herd"]]
+script = ExtResource("4_herd")
+
+[node name="DeerBuck" parent="DeerHerd" instance=ExtResource("5_deer")]
+transform = Transform3D(0.7648, 0, 0.6442, 0, 1, 0, -0.6442, 0, 0.7648, 1.5, 0.589, 0.5)
+is_buck = true
+model_scale = 1.06
+
+[node name="DeerDoe1" parent="DeerHerd" instance=ExtResource("5_deer")]
+transform = Transform3D(0.9211, 0, -0.3894, 0, 1, 0, 0.3894, 0, 0.9211, -4.5, 0.179, 4)
+model_scale = 0.96
+
+[node name="DeerDoe2" parent="DeerHerd" instance=ExtResource("5_deer")]
+transform = Transform3D(0.3624, 0, 0.932, 0, 1, 0, -0.932, 0, 0.3624, 7, 0.553, -2.5)
+model_scale = 0.94
+
+[node name="DeerDoe3" parent="DeerHerd" instance=ExtResource("5_deer")]
+transform = Transform3D(0.0707, 0, -0.9975, 0, 1, 0, 0.9975, 0, 0.0707, -1.5, 0.342, -5.5)
+model_scale = 0.98
+
+[node name="DeerFawn" parent="DeerHerd" instance=ExtResource("5_deer")]
+transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, -6.2, 0.024, 2.2)
+model_scale = 0.74
+
+[node name="ValleyWildlife" type="Node3D" parent="."]
+
+[node name="Peafowl1" type="CharacterBody3D" parent="ValleyWildlife" groups=["pf_entity"]]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -26.5, -0.197, -13.5)
+script = ExtResource("25_wild")
+species_id = "peafowl"
+patrol_radius = 8.0
+
+[node name="Peafowl2" type="CharacterBody3D" parent="ValleyWildlife" groups=["pf_entity"]]
+transform = Transform3D(-0.7, 0, 0.714, 0, 1, 0, -0.714, 0, -0.7, -31.0, 0.175, -17.0)
+script = ExtResource("25_wild")
+species_id = "peafowl"
+patrol_radius = 7.5
+
+[node name="SambarStag" type="CharacterBody3D" parent="ValleyWildlife" groups=["pf_entity"]]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -5.5, -0.175, -31.0)
+script = ExtResource("25_wild")
+species_id = "sambar"
+patrol_radius = 9.0
+
+[node name="GhostLeopard" type="CharacterBody3D" parent="ValleyWildlife" groups=["pf_entity"]]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, 39.5, 0.431, -21.0)
+script = ExtResource("25_wild")
+species_id = "leopard"
+patrol_radius = 10.5
+
+[node name="BaseCamp" type="Node3D" parent="."]
+
+[node name="CampTentMain" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("12_tent")]
+transform = Transform3D(0.82, 0, 0.57, 0, 1, 0, -0.57, 0, 0.82, -5.8, 3.0, 46.5)
+
+[node name="CampTentEast" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("12_tent")]
+transform = Transform3D(0.75, 0, -0.66, 0, 1, 0, 0.66, 0, 0.75, 6.2, 2.389, 47.0)
+
+[node name="ResearchTable" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("26_table")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -4.5, 2.2, 43.8)
+
+[node name="CampfireRing" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("29_fire")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 1.892, 42.8)
+
+[node name="SupplyCrate" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("27_crate")]
+transform = Transform3D(0.92, 0, -0.39, 0, 1, 0, 0.39, 0, 0.92, 5.0, 1.638, 44.2)
+
+[node name="SupplyCrateTrigger" type="Area3D" parent="BaseCamp/SupplyCrate"]
+script = ExtResource("24_inter")
+prop_type = "supply_crate"
+title_label = "Camp Supply Crate"
+
+[node name="ResearchBoard" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("28_board")]
+transform = Transform3D(0.88, 0, -0.47, 0, 1, 0, 0.47, 0, 0.88, 4.6, 0.848, 41.0)
+
+[node name="ResearchBoardTrigger" type="Area3D" parent="BaseCamp/ResearchBoard"]
+script = ExtResource("24_inter")
+prop_type = "research_board"
+title_label = "Expedition Survey Board"
+
+[node name="TrailSignCamp" parent="BaseCamp" groups=["pf_entity"] instance=ExtResource("13_sign")]
+transform = Transform3D(0.9689, 0, -0.2474, 0, 1, 0, 0.2474, 0, 0.9689, 3.4, 2.365, 46.5)
+
+[node name="TrailSignCampTrigger" type="Area3D" parent="BaseCamp/TrailSignCamp"]
+script = ExtResource("24_inter")
+prop_type = "signpost"
+title_label = "Camp Trailhead Sign"
+message_text = "North: Sunlit Meadow & Riverbank · NW: Bamboo Grove · NE: Wooden Bridge & Lookout Ridge"
+
+[node name="NPC_MayaLin" type="Area3D" parent="BaseCamp" groups=["pf_entity"]]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -3.6, 1.842, 42.2)
+script = ExtResource("23_npc")
+npc_id = "maya"
+display_name = "Dr. Maya Lin"
+role_title = "Lead Ecologist"
+
+[node name="NPC_Tariq" type="Area3D" parent="BaseCamp" groups=["pf_entity"]]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 3.8, 1.219, 42.6)
+script = ExtResource("23_npc")
+npc_id = "tariq"
+display_name = "Tariq"
+role_title = "Wildlife Photographer"
+
+[node name="NPC_Kavi" type="Area3D" parent="BaseCamp" groups=["pf_entity"]]
+transform = Transform3D(0.98, 0, 0.19, 0, 1, 0, -0.19, 0, 0.98, 2.2, 0.691, 39.2)
+script = ExtResource("23_npc")
+npc_id = "kavi"
+display_name = "Kavi"
+role_title = "Valley Tracker"
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="WoodenFootbridge" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("30_bridge")]
+transform = Transform3D(1.18, 0, 0, 0, 1.05, 0, 0, 0, 1, 22.2, -0.2, 6)
+
+[node name="BridgeSignTrigger" type="Area3D" parent="Landmarks/WoodenFootbridge"]
+script = ExtResource("24_inter")
+prop_type = "signpost"
+title_label = "Eastern River Footbridge"
+message_text = "Wooden Footbridge — Axis Deer wade near the quiet banks north and south of here."
+landmark_key = "wooden_bridge"
+landmark_name = "Eastern River Footbridge"
+radius = 5.5
+
+[node name="AncientBanyan" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("32_banyan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.04, -34)
+
+[node name="BanyanTrigger" type="Area3D" parent="Landmarks/AncientBanyan"]
+script = ExtResource("24_inter")
+prop_type = "cairn"
+title_label = "Ancient Banyan Sanctuary"
+message_text = "Ancient Banyan Sanctuary — Sambar Stag tracks circle these buttress roots."
+landmark_key = "banyan_sanctuary"
+landmark_name = "Ancient Banyan Sanctuary"
+radius = 6.0
+
+[node name="LookoutTower" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("33_tower")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 38, 0.515, -26)
+
+[node name="LookoutTrigger" type="Area3D" parent="Landmarks/LookoutTower"]
+script = ExtResource("24_inter")
+prop_type = "signpost"
+title_label = "Lookout Ridge Tower"
+message_text = "Lookout Ridge Tower — Scan the misty boulders below with a long telephoto lens for the Ghost Leopard."
+landmark_key = "lookout_ridge"
+landmark_name = "Lookout Ridge Tower"
+radius = 5.5
+
+[node name="CairnBridge" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("31_cairn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.464, 7.5)
+
+[node name="CairnBridgeTrig" type="Area3D" parent="Landmarks/CairnBridge"]
+script = ExtResource("24_inter")
+prop_type = "cairn"
+title_label = "River Crossing Cairn"
+message_text = "River Cairn — Cross the Wooden Footbridge east to reach Lookout Ridge."
+
+[node name="CairnBamboo" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("31_cairn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, -0.264, -12)
+
+[node name="CairnBambooTrig" type="Area3D" parent="Landmarks/CairnBamboo"]
+script = ExtResource("24_inter")
+prop_type = "cairn"
+title_label = "Bamboo Grove Cairn"
+message_text = "Bamboo Grove Cairn — Crested Jungle Peafowl forage among these culms."
+landmark_key = "bamboo_grove"
+landmark_name = "Misty Bamboo Grove"
+
+[node name="CairnBanyan" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("31_cairn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.206, -28)
+
+[node name="CairnBanyanTrig" type="Area3D" parent="Landmarks/CairnBanyan"]
+script = ExtResource("24_inter")
+prop_type = "cairn"
+title_label = "Northern Canopy Cairn"
+message_text = "Northern Cairn — The Ancient Banyan Sanctuary lies just ahead."
+
+[node name="CairnLookout" parent="Landmarks" groups=["pf_entity"] instance=ExtResource("31_cairn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0.194, -14)
+
+[node name="CairnLookoutTrig" type="Area3D" parent="Landmarks/CairnLookout"]
+script = ExtResource("24_inter")
+prop_type = "cairn"
+title_label = "Ridge Ascent Cairn"
+message_text = "Ridge Cairn — Follow the slope north-east to the Lookout Ridge Tower."
+
+[node name="EnvironmentProps" type="Node3D" parent="."]
+
+[node name="TrackSign1" parent="EnvironmentProps" instance=ExtResource("11_track")]
+transform = Transform3D(0.9888, 0, 0.1494, 0, 1, 0, -0.1494, 0, 0.9888, 2.8, 0.677, 36.5)
+hint_text = "Fresh deer hoofprints — heading north toward the sunlit meadow"
+
+[node name="TrackSign2" parent="EnvironmentProps" instance=ExtResource("11_track")]
+transform = Transform3D(0.995, 0, -0.0998, 0, 1, 0, 0.0998, 0, 0.995, 4.1, 0.271, 29.5)
+hint_text = "Recent grazing trail — keep crouched and watch the wind"
+
+[node name="TrackSign3" parent="EnvironmentProps" instance=ExtResource("11_track")]
+transform = Transform3D(0.9689, 0, 0.2474, 0, 1, 0, -0.2474, 0, 0.9689, 1.8, 0.13, 22.5)
+hint_text = "Warm tracks entering the tall grass cover near the meadow"
+
+[node name="TrackSign4" parent="EnvironmentProps" instance=ExtResource("11_track")]
+transform = Transform3D(0.8525, 0, 0.5227, 0, 1, 0, -0.5227, 0, 0.8525, -4.8, 0.296, 17.5)
+hint_text = "Herd trail curving west — downwind approach from here!"
+
+[node name="TallGrass_1" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.7327, 0, 0.6805, 0, 1, 0, -0.6805, 0, 0.7327, 0.5, 0.635, 34)
+
+[node name="TallGrass_2" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.9999, 0, -0.0158, 0, 1, 0, 0.0158, 0, -0.9999, -3.5, 0.449, 29)
+
+[node name="TallGrass_3" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.9972, 0, -0.0742, 0, 1, 0, 0.0742, 0, -0.9972, 5.5, 0.17, 26)
+
+[node name="TallGrass_4" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.6374, 0, -0.7705, 0, 1, 0, 0.7705, 0, 0.6374, -7.5, 0.563, 22)
+
+[node name="TallGrass_5" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.7992, 0, 0.6011, 0, 1, 0, -0.6011, 0, 0.7992, -11, 0.228, 16)
+
+[node name="TallGrass_6" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.1671, 0, 0.9859, 0, 1, 0, -0.9859, 0, 0.1671, -13.5, -0.488, 9.5)
+
+[node name="TallGrass_7" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.8052, 0, -0.593, 0, 1, 0, 0.593, 0, -0.8052, -10, -0.309, 4)
+
+[node name="TallGrass_8" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.9375, 0, -0.3479, 0, 1, 0, 0.3479, 0, -0.9375, 9.5, -0.017, 19)
+
+[node name="TallGrass_9" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.2082, 0, -0.9781, 0, 1, 0, 0.9781, 0, 0.2082, 12.5, 0.369, 11.5)
+
+[node name="TallGrass_10" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.9552, 0, -0.2959, 0, 1, 0, 0.2959, 0, -0.9552, -4, 0.198, 14.5)
+
+[node name="TallGrass_11" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.122, 0, -0.9925, 0, 1, 0, 0.9925, 0, -0.122, 3.5, 0.09, 15)
+
+[node name="TallGrass_12" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.1136, 0, -0.9935, 0, 1, 0, 0.9935, 0, 0.1136, -15, -0.52, -2)
+
+[node name="TallGrass_13" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(0.0064, 0, -1, 0, 1, 0, 1, 0, 0.0064, 13, 0.305, -4.5)
+
+[node name="TallGrass_14" parent="EnvironmentProps" instance=ExtResource("10_grass")]
+transform = Transform3D(-0.8558, 0, -0.5172, 0, 1, 0, 0.5172, 0, -0.8558, -8.5, -0.094, -11)
+
+[node name="Boulder_1" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(0.9671, 0, 0.4089, 0, 1.05, 0, -0.4089, 0, 0.9671, -6.5, 0.528, 26)
+
+[node name="Boulder_2" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("9_b_md")]
+transform = Transform3D(0.3442, 0, 0.8854, 0, 0.95, 0, -0.8854, 0, 0.3442, -4.4, 0.484, 25.2)
+
+[node name="Boulder_3" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(0.9079, 0, -0.6211, 0, 1.1, 0, 0.6211, 0, 0.9079, 8.5, -0.07, 22.5)
+
+[node name="Boulder_4" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(0.7149, 0, 0.9008, 0, 1.15, 0, -0.9008, 0, 0.7149, -12.5, -0.079, 13)
+
+[node name="Boulder_5" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("9_b_md")]
+transform = Transform3D(0.8598, 0, -0.266, 0, 0.9, 0, 0.266, 0, 0.8598, -10.8, -0.148, 11.4)
+
+[node name="Boulder_6" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(-0.5048, 0, 0.8632, 0, 1, 0, -0.8632, 0, -0.5048, 11, 0.306, 14)
+
+[node name="Boulder_7" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("9_b_md")]
+transform = Transform3D(0.641, 0, 0.66, 0, 0.92, 0, -0.66, 0, 0.641, 2, 0.167, 19.5)
+
+[node name="Boulder_8" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(-0.035, 0, 1.1995, 0, 1.2, 0, -1.1995, 0, -0.035, -16.5, -0.656, 2)
+
+[node name="Boulder_9" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(0.5216, 0, -1.0249, 0, 1.15, 0, 1.0249, 0, 0.5216, 16.5, -0.052, 1.5)
+
+[node name="Boulder_10" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("9_b_md")]
+transform = Transform3D(0.8776, 0, 0.4794, 0, 1, 0, -0.4794, 0, 0.8776, -9, -0.238, -14)
+
+[node name="Boulder_11" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(-0.8701, 0, 0.797, 0, 1.18, 0, -0.797, 0, -0.8701, 10.5, -0.11, -15.5)
+
+[node name="Boulder_12" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("9_b_md")]
+transform = Transform3D(1.0291, 0, 0.2086, 0, 1.05, 0, -0.2086, 0, 1.0291, -21, 0.051, 19)
+
+[node name="Boulder_Ridge" parent="EnvironmentProps" groups=["pf_entity"] instance=ExtResource("8_b_lg")]
+transform = Transform3D(1.1, 0, 0.4, 0, 1.25, 0, -0.4, 0, 1.1, 35.5, 0.2, -19.5)
+
+[node name="WindMotes" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 45)
+amount = 42
+lifetime = 4.5
+process_material = SubResource("WindPartMat_1")
+draw_pass_1 = SubResource("MoteMesh_1")
+
+[node name="ValleyAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_amb")
+volume_db = -8.0
+
+[node name="HUD" parent="." instance=ExtResource("15_hud")]
+[node name="JournalUI" parent="." instance=ExtResource("16_journal")]
+[node name="MapOverlay" parent="." instance=ExtResource("19_map")]
+[node name="StoryUI" parent="." instance=ExtResource("20_story")]
+[node name="InventoryUI" parent="." instance=ExtResource("21_inv")]
+[node name="NPCUI" parent="." instance=ExtResource("22_npcui")]
+
+[node name="WelcomeOverlay" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 25
+
+[node name="CenterBox" type="CenterContainer" parent="WelcomeOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WelcomeCard" type="PanelContainer" parent="WelcomeOverlay/CenterBox"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="Col" type="VBoxContainer" parent="WelcomeOverlay/CenterBox/WelcomeCard"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="TitleLabel" type="Label" parent="WelcomeOverlay/CenterBox/WelcomeCard/Col"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 38
+text = "Wild Lens Valley"
+horizontal_alignment = 1
+
+[node name="ChapterBanner" type="Label" parent="WelcomeOverlay/CenterBox/WelcomeCard/Col"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.94, 0.64, 1)
+theme_override_font_sizes/font_size = 19
+text = "5-Chapter Wildlife Photography Expedition"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="WelcomeOverlay/CenterBox/WelcomeCard/Col"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.88, 0.98)
+theme_override_font_sizes/font_size = 15
+text = "Dr. Maya Lin: \"Welcome to Base Camp! Explore the valley across five ecological chapters, document undisturbed wildlife, trade photos with Tariq, and gather valley intel from Kavi.\""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="GuideLabel" type="Label" parent="WelcomeOverlay/CenterBox/WelcomeCard/Col"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.89, 0.82, 0.96)
+theme_override_font_sizes/font_size = 15
+text = "• [WASD] Move · [Space] Jump · [C] Crouch in tall grass · [Shift] Sprint · [V] 1st/3rd Person
+• [RMB / F] Aim Viewfinder · [Wheel] Zoom · [Q] Focus · [LMB] Capture Photo
+• Aim dot & press [G] to Talk (Maya, Tariq, Kavi) or Inspect Objects · [E] Inventory
+• [M] Hand-Drawn Map · [J] Field Journal · [N] Story & Chapters · [H] Hide Dispatch"
+autowrap_mode = 3
+
+[node name="EnterButton" type="Button" parent="WelcomeOverlay/CenterBox/WelcomeCard/Col"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Begin Expedition"
+
+[node name="PauseOverlay" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 25
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="PauseOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.62)
+
+[node name="CenterBox" type="CenterContainer" parent="PauseOverlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseCard" type="PanelContainer" parent="PauseOverlay/CenterBox"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="Col" type="VBoxContainer" parent="PauseOverlay/CenterBox/PauseCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.92, 0.72, 1)
+theme_override_font_sizes/font_size = 30
+text = "Field Camp Pause"
+horizontal_alignment = 1
+
+[node name="ControlsRef" type="Label" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "WASD: Move   ·   Space: Jump   ·   Shift: Sprint   ·   C / Ctrl: Crouch   ·   V: 1st / 3rd Person
+RMB / F: Viewfinder   ·   Wheel / [ ]: Zoom   ·   Q: Steady Focus   ·   LMB: Shutter
+G: Aim & Interact   ·   E: Inventory & Gear   ·   M: Map   ·   J: Journal   ·   N: Story"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+text = "Resume Observation"
+
+[node name="OpenInventoryButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+text = "Inventory & Gear [E]"
+
+[node name="OpenMapButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+text = "Open Hand-Drawn Map [M]"
+
+[node name="OpenStoryButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+text = "Story & Chapters [N]"
+
+[node name="OpenJournalButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/Col"]
+layout_mode = 2
+text = "Open Field Journal [J]"

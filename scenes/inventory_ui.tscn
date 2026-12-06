@@ -1,0 +1,130 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory_ui.gd" id="1_inv"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_credits.png" id="2_cr"]
+
+[node name="InventoryUI" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_inv")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.7)
+
+[node name="CenterWrap" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InvPanel" type="PanelContainer" parent="CenterWrap"]
+custom_minimum_size = Vector2(920, 560)
+layout_mode = 2
+
+[node name="RootCol" type="VBoxContainer" parent="CenterWrap/InvPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterWrap/InvPanel/RootCol"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterWrap/InvPanel/RootCol/HeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Field Kit & Photo Inventory [E]"
+
+[node name="Spacer" type="Control" parent="CenterWrap/InvPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RepLabel" type="Label" parent="CenterWrap/InvPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 15
+text = "Rank: Field Intern (0 Rep)"
+
+[node name="CreditsPill" type="PanelContainer" parent="CenterWrap/InvPanel/RootCol/HeaderRow"]
+layout_mode = 2
+
+[node name="CreditsRow" type="HBoxContainer" parent="CenterWrap/InvPanel/RootCol/HeaderRow/CreditsPill"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="CenterWrap/InvPanel/RootCol/HeaderRow/CreditsPill/CreditsRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_cr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CreditsLabel" type="Label" parent="CenterWrap/InvPanel/RootCol/HeaderRow/CreditsPill/CreditsRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "60 Cr"
+
+[node name="Columns" type="HBoxContainer" parent="CenterWrap/InvPanel/RootCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="GearCol" type="VBoxContainer" parent="CenterWrap/InvPanel/RootCol/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="GearHeader" type="Label" parent="CenterWrap/InvPanel/RootCol/Columns/GearCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Lenses, Gear & Field Supplies"
+
+[node name="GearScroll" type="ScrollContainer" parent="CenterWrap/InvPanel/RootCol/Columns/GearCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="GearList" type="VBoxContainer" parent="CenterWrap/InvPanel/RootCol/Columns/GearCol/GearScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Divider" type="ColorRect" parent="CenterWrap/InvPanel/RootCol/Columns"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0.55, 0.45, 0.34, 0.45)
+
+[node name="PhotosCol" type="VBoxContainer" parent="CenterWrap/InvPanel/RootCol/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PhotosHeader" type="Label" parent="CenterWrap/InvPanel/RootCol/Columns/PhotosCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Captured Film Roll (Trade at Base Camp)"
+
+[node name="PhotosScroll" type="ScrollContainer" parent="CenterWrap/InvPanel/RootCol/Columns/PhotosCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PhotosList" type="VBoxContainer" parent="CenterWrap/InvPanel/RootCol/Columns/PhotosCol/PhotosScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FooterRow" type="HBoxContainer" parent="CenterWrap/InvPanel/RootCol"]
+layout_mode = 2
+alignment = 2
+
+[node name="CloseButton" type="Button" parent="CenterWrap/InvPanel/RootCol/FooterRow"]
+layout_mode = 2
+text = "Close Inventory [E]"

@@ -1,0 +1,168 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/story_ui.gd" id="1_story"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_telephoto_lens.png" id="2_lens"]
+
+[node name="StoryUI" type="CanvasLayer"]
+process_mode = 3
+layer = 22
+visible = false
+script = ExtResource("1_story")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.70)
+
+[node name="StoryWrap" type="CenterContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StoryPanel" type="PanelContainer" parent="StoryWrap"]
+custom_minimum_size = Vector2(940, 615)
+layout_mode = 2
+
+[node name="RootCol" type="VBoxContainer" parent="StoryWrap/StoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderRow" type="HBoxContainer" parent="StoryWrap/StoryPanel/RootCol"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="StoryWrap/StoryPanel/RootCol/HeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Wild Lens Valley · Expedition Storyline"
+
+[node name="Spacer" type="Control" parent="StoryWrap/StoryPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubtitleLabel" type="Label" parent="StoryWrap/StoryPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 14
+text = "5-Chapter Expedition Research Arc"
+
+[node name="DispatchBanner" type="Label" parent="StoryWrap/StoryPanel/RootCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Dr. Maya Lin: \"Welcome to the valley!\""
+autowrap_mode = 3
+
+[node name="ScrollBox" type="ScrollContainer" parent="StoryWrap/StoryPanel/RootCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ChapterGrid" type="GridContainer" parent="StoryWrap/StoryPanel/RootCol/ScrollBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="StoryWrap/StoryPanel/RootCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="OpenMapButton" type="Button" parent="StoryWrap/StoryPanel/RootCol/FooterRow"]
+layout_mode = 2
+text = "Open Hand-Drawn Map [M]"
+
+[node name="CloseStoryButton" type="Button" parent="StoryWrap/StoryPanel/RootCol/FooterRow"]
+layout_mode = 2
+text = "Close Story Log [N]"
+
+[node name="CelebrationWrap" type="CenterContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CelebrationPanel" type="PanelContainer" parent="CelebrationWrap"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="Col" type="VBoxContainer" parent="CelebrationWrap/CelebrationPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CelebrationWrap/CelebrationPanel/Col"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Chapter 1 Complete!"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="CelebrationWrap/CelebrationPanel/Col"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "First Light in the Meadow · Survey Verified"
+horizontal_alignment = 1
+
+[node name="DebriefLabel" type="Label" parent="CelebrationWrap/CelebrationPanel/Col"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Dr. Maya Lin: \"Outstanding patience in the sedge grass! Your meadow grazing and riverbank drinking plates tell the full morning story of the Axis Deer herd. I'm authorizing your long-range optical upgrade—and your dossier for Chapter 2: Shadows of the Bamboo Grove is now unlocked.\""
+autowrap_mode = 3
+
+[node name="RewardBox" type="PanelContainer" parent="CelebrationWrap/CelebrationPanel/Col"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="CelebrationWrap/CelebrationPanel/Col/RewardBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LensIcon" type="TextureRect" parent="CelebrationWrap/CelebrationPanel/Col/RewardBox/Row"]
+custom_minimum_size = Vector2(80, 72)
+layout_mode = 2
+texture = ExtResource("2_lens")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextCol" type="VBoxContainer" parent="CelebrationWrap/CelebrationPanel/Col/RewardBox/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="RewardTitle" type="Label" parent="CelebrationWrap/CelebrationPanel/Col/RewardBox/Row/TextCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "★ Gear Unlocked: 200mm Telephoto Lens"
+
+[node name="RewardDesc" type="Label" parent="CelebrationWrap/CelebrationPanel/Col/RewardBox/Row/TextCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Extends max camera zoom from 110mm to 200mm, dampens handheld sway, and sharpens distant focus clarity. Chapter 2 unlocked in Story Log!"
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="CelebrationWrap/CelebrationPanel/Col"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Behaviors Logged: 2 / 4   ·   Best Score: 85 / 100"
+horizontal_alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="CelebrationWrap/CelebrationPanel/Col"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="CelebrationWrap/CelebrationPanel/Col/BtnRow"]
+layout_mode = 2
+text = "Continue Exploring Valley"
+
+[node name="ViewStoryButton" type="Button" parent="CelebrationWrap/CelebrationPanel/Col/BtnRow"]
+layout_mode = 2
+text = "View Story & Chapters [N]"

@@ -1,0 +1,129 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc_ui.gd" id="1_npc"]
+
+[node name="NPCUI" type="CanvasLayer"]
+process_mode = 3
+layer = 21
+visible = false
+script = ExtResource("1_npc")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.72)
+
+[node name="CenterWrap" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NPCPanel" type="PanelContainer" parent="CenterWrap"]
+custom_minimum_size = Vector2(920, 565)
+layout_mode = 2
+
+[node name="RootCol" type="VBoxContainer" parent="CenterWrap/NPCPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterWrap/NPCPanel/RootCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameCol" type="VBoxContainer" parent="CenterWrap/NPCPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="NPCNameLabel" type="Label" parent="CenterWrap/NPCPanel/RootCol/HeaderRow/NameCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Dr. Maya Lin"
+
+[node name="NPCRoleLabel" type="Label" parent="CenterWrap/NPCPanel/RootCol/HeaderRow/NameCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Lead Ecologist"
+
+[node name="CreditsLabel" type="Label" parent="CenterWrap/NPCPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+text = "Credits: 60 Cr · Rep: 0"
+
+[node name="DialogueBox" type="PanelContainer" parent="CenterWrap/NPCPanel/RootCol"]
+layout_mode = 2
+
+[node name="DialogueLabel" type="Label" parent="CenterWrap/NPCPanel/RootCol/DialogueBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "\"Welcome back to Base Camp!\""
+autowrap_mode = 3
+
+[node name="BodyColumns" type="HBoxContainer" parent="CenterWrap/NPCPanel/RootCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="LeftCol" type="VBoxContainer" parent="CenterWrap/NPCPanel/RootCol/BodyColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="LeftHeader" type="Label" parent="CenterWrap/NPCPanel/RootCol/BodyColumns/LeftCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Section A"
+
+[node name="LeftScroll" type="ScrollContainer" parent="CenterWrap/NPCPanel/RootCol/BodyColumns/LeftCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="LeftList" type="VBoxContainer" parent="CenterWrap/NPCPanel/RootCol/BodyColumns/LeftCol/LeftScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Divider" type="ColorRect" parent="CenterWrap/NPCPanel/RootCol/BodyColumns"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0.55, 0.45, 0.34, 0.45)
+
+[node name="RightCol" type="VBoxContainer" parent="CenterWrap/NPCPanel/RootCol/BodyColumns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RightHeader" type="Label" parent="CenterWrap/NPCPanel/RootCol/BodyColumns/RightCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Section B"
+
+[node name="RightScroll" type="ScrollContainer" parent="CenterWrap/NPCPanel/RootCol/BodyColumns/RightCol"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RightList" type="VBoxContainer" parent="CenterWrap/NPCPanel/RootCol/BodyColumns/RightCol/RightScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="FooterRow" type="HBoxContainer" parent="CenterWrap/NPCPanel/RootCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="PrimaryActionButton" type="Button" parent="CenterWrap/NPCPanel/RootCol/FooterRow"]
+layout_mode = 2
+text = "Action"
+
+[node name="CloseButton" type="Button" parent="CenterWrap/NPCPanel/RootCol/FooterRow"]
+layout_mode = 2
+text = "Leave [Esc]"

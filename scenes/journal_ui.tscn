@@ -1,0 +1,117 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/journal_ui.gd" id="1_j"]
+[ext_resource type="Texture2D" path="res://assets/ui/deer_sketch.png" id="2_sketch"]
+
+[node name="JournalUI" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_j")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.68)
+
+[node name="CenterWrap" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BookPanel" type="PanelContainer" parent="CenterWrap"]
+custom_minimum_size = Vector2(900, 560)
+layout_mode = 2
+
+[node name="BookColumns" type="HBoxContainer" parent="CenterWrap/BookPanel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LeftPage" type="VBoxContainer" parent="CenterWrap/BookPanel/BookColumns"]
+custom_minimum_size = Vector2(335, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SpeciesTitle" type="Label" parent="CenterWrap/BookPanel/BookColumns/LeftPage"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Wild Lens Field Journal"
+
+[node name="LatinName" type="Label" parent="CenterWrap/BookPanel/BookColumns/LeftPage"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Ecological Survey · Axis Deer, Peafowl, Sambar & Panther"
+autowrap_mode = 3
+
+[node name="SketchFrame" type="TextureRect" parent="CenterWrap/BookPanel/BookColumns/LeftPage"]
+custom_minimum_size = Vector2(0, 165)
+layout_mode = 2
+texture = ExtResource("2_sketch")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsSummary" type="Label" parent="CenterWrap/BookPanel/BookColumns/LeftPage"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Logged: 0 / 7  ·  Best: 0  ·  Shots: 0"
+autowrap_mode = 3
+
+[node name="HabitatNotes" type="Label" parent="CenterWrap/BookPanel/BookColumns/LeftPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 14
+text = "Field Craft Notes:
+• Dawn & golden dusk bring clear lighting bonuses (+8% composition).
+• Approach crouched in tall sedge grass and watch the Wind Compass — scent carries downwind of you.
+• Submit journal data to Dr. Maya Lin [G] and trade field photos with Tariq [G] at Base Camp."
+autowrap_mode = 3
+
+[node name="SpineDivider" type="ColorRect" parent="CenterWrap/BookPanel/BookColumns"]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+color = Color(0.55, 0.45, 0.34, 0.45)
+
+[node name="RightPage" type="VBoxContainer" parent="CenterWrap/BookPanel/BookColumns"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BehaviorsHeader" type="Label" parent="CenterWrap/BookPanel/BookColumns/RightPage"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Documented Wildlife & Behaviors"
+
+[node name="BehaviorScroll" type="ScrollContainer" parent="CenterWrap/BookPanel/BookColumns/RightPage"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BehaviorList" type="VBoxContainer" parent="CenterWrap/BookPanel/BookColumns/RightPage/BehaviorScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="NotesHeader" type="Label" parent="CenterWrap/BookPanel/BookColumns/RightPage"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Personal Field Notes"
+
+[node name="NotesEdit" type="TextEdit" parent="CenterWrap/BookPanel/BookColumns/RightPage"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+wrap_mode = 1
+
+[node name="FooterRow" type="HBoxContainer" parent="CenterWrap/BookPanel/BookColumns/RightPage"]
+layout_mode = 2
+alignment = 2
+
+[node name="CloseButton" type="Button" parent="CenterWrap/BookPanel/BookColumns/RightPage/FooterRow"]
+layout_mode = 2
+text = "Close Journal [J]"

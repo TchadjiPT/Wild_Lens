@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/track_sign.gd" id="1_ts"]
+[ext_resource type="PackedScene" path="res://assets/models/hoof_track.glb" id="2_ht"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ts"]
+radius = 3.2
+
+[node name="TrackSign" type="Area3D" groups=["pf_entity"]]
+monitoring = true
+monitorable = false
+script = ExtResource("1_ts")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_ts")
+
+[node name="Hoof1" parent="." instance=ExtResource("2_ht")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.03, 0.45)
+
+[node name="Hoof2" parent="." instance=ExtResource("2_ht")]
+transform = Transform3D(0.98, 0, 0.17, 0, 1, 0, -0.17, 0, 0.98, 0.16, 0.03, -0.35)
+
+[node name="Hoof3" parent="." instance=ExtResource("2_ht")]
+transform = Transform3D(0.99, 0, -0.12, 0, 1, 0, 0.12, 0, 0.99, -0.12, 0.03, -1.15)

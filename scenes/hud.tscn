@@ -1,0 +1,769 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud_controller.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_wind_arrow.png" id="2_wind"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_eye.png" id="3_eye"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_track.png" id="4_track"]
+[ext_resource type="Texture2D" path="res://assets/ui/deer_sketch.png" id="5_sketch"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_compass_dial.png" id="6_cdial"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_compass_needle.png" id="7_cneedle"]
+[ext_resource type="Script" path="res://scripts/crosshair_dot.gd" id="8_cross"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="HudLayout" type="Control" parent="SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin/HudLayout"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 86.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="LeftCluster" type="HBoxContainer" parent="SafeMargin/HudLayout/TopBar"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="CompassCard" type="PanelContainer" parent="SafeMargin/HudLayout/TopBar/LeftCluster"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="CompassRow" type="HBoxContainer" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="CompassHolder" type="Control" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard/CompassRow"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="CompassDial" type="TextureRect" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard/CompassRow/CompassHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_cdial")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CompassNeedle" type="TextureRect" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard/CompassRow/CompassHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 5.0
+offset_right = -14.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_cneedle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CompassTextCol" type="VBoxContainer" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard/CompassRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="BearingLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard/CompassRow/CompassTextCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Heading: N · 000°"
+
+[node name="MapHintLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/LeftCluster/CompassCard/CompassRow/CompassTextCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+text = "Map [M] · Story [N]"
+
+[node name="WindCard" type="PanelContainer" parent="SafeMargin/HudLayout/TopBar/LeftCluster"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="WindRow" type="HBoxContainer" parent="SafeMargin/HudLayout/TopBar/LeftCluster/WindCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="WindArrowHolder" type="Control" parent="SafeMargin/HudLayout/TopBar/LeftCluster/WindCard/WindRow"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="WindArrow" type="TextureRect" parent="SafeMargin/HudLayout/TopBar/LeftCluster/WindCard/WindRow/WindArrowHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_wind")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WindTextCol" type="VBoxContainer" parent="SafeMargin/HudLayout/TopBar/LeftCluster/WindCard/WindRow"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="WindLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/LeftCluster/WindCard/WindRow/WindTextCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Wind: ENE · 7 kt"
+
+[node name="ScentLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/LeftCluster/WindCard/WindRow/WindTextCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Scent: CROSSWIND"
+
+[node name="TopSpacer" type="Control" parent="SafeMargin/HudLayout/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="TimeCard" type="PanelContainer" parent="SafeMargin/HudLayout/TopBar"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="TimeCol" type="VBoxContainer" parent="SafeMargin/HudLayout/TopBar/TimeCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TimeLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/TimeCard/TimeCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Day 1 · 06:26 · Dawn"
+horizontal_alignment = 2
+
+[node name="SeasonWeatherLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/TimeCard/TimeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.90, 0.85, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "Lush Post-Monsoon · Valley Mist"
+horizontal_alignment = 2
+
+[node name="JournalCountLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/TimeCard/TimeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.56, 1)
+theme_override_font_sizes/font_size = 14
+text = "Journal: 0 / 7 Entries · [J]"
+horizontal_alignment = 2
+
+[node name="CreditsBadgeLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/TimeCard/TimeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+text = "Credits: 60 Cr · Bag [E]"
+horizontal_alignment = 2
+
+[node name="LensBadgeLabel" type="Label" parent="SafeMargin/HudLayout/TopBar/TimeCard/TimeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.80, 0.90, 0.82, 0.96)
+theme_override_font_sizes/font_size = 13
+text = "Lens: 35–110mm Standard"
+horizontal_alignment = 2
+
+[node name="DispatchCard" type="PanelContainer" parent="SafeMargin/HudLayout"]
+layout_mode = 1
+offset_top = 92.0
+offset_right = 385.0
+offset_bottom = 290.0
+mouse_filter = 2
+
+[node name="DispatchCol" type="VBoxContainer" parent="SafeMargin/HudLayout/DispatchCard"]
+custom_minimum_size = Vector2(358, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="DispatchHeaderRow" type="HBoxContainer" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ChapterBadgeLabel" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol/DispatchHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.86, 0.52, 1)
+theme_override_font_sizes/font_size = 13
+text = "CHAPTER 1: FIRST LIGHT IN THE MEADOW"
+
+[node name="ToggleHintLabel" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol/DispatchHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.82, 0.74, 0.90)
+theme_override_font_sizes/font_size = 12
+text = "[H] Hide"
+
+[node name="DispatchSpeaker" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "Dr. Maya Lin · Lead Ecologist"
+
+[node name="DispatchMessage" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.86, 0.98)
+theme_override_font_sizes/font_size = 14
+text = "Open your Hand-Drawn Map [M] and follow the stepping stones north into the Sunlit Meadow."
+autowrap_mode = 3
+
+[node name="Obj1Label" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "○ 1. Orient: Open Map [M] & reach Sunlit Meadow"
+autowrap_mode = 3
+
+[node name="Obj2Label" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "○ 2. Photograph Axis Deer Grazing Peacefully"
+autowrap_mode = 3
+
+[node name="Obj3Label" type="Label" parent="SafeMargin/HudLayout/DispatchCard/DispatchCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "○ 3. Submit Meadow Data to Dr. Maya Lin [G]"
+autowrap_mode = 3
+
+[node name="DispatchPill" type="PanelContainer" parent="SafeMargin/HudLayout"]
+visible = false
+layout_mode = 1
+offset_top = 92.0
+offset_right = 215.0
+offset_bottom = 128.0
+mouse_filter = 2
+
+[node name="DispatchPillLabel" type="Label" parent="SafeMargin/HudLayout/DispatchPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.86, 0.56, 1)
+theme_override_font_sizes/font_size = 13
+text = "Field Dispatch [H] · Story [N]"
+
+[node name="PhotoGradeCard" type="PanelContainer" parent="SafeMargin/HudLayout"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -390.0
+offset_top = 124.0
+offset_bottom = 304.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="GradeCol" type="VBoxContainer" parent="SafeMargin/HudLayout/PhotoGradeCard"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ThumbFrame" type="PanelContainer" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol/HeaderRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="GradeThumb" type="TextureRect" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol/HeaderRow/ThumbFrame"]
+custom_minimum_size = Vector2(112, 63)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_sketch")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TitleCol" type="VBoxContainer" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="RankScoreLabel" type="Label" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.52, 1)
+theme_override_font_sizes/font_size = 20
+text = "Grade A · 84 / 100"
+
+[node name="BehaviorLabel" type="Label" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol/HeaderRow/TitleCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Grazing Peacefully (24m)"
+autowrap_mode = 3
+
+[node name="UnlockBanner" type="Label" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.95, 0.58, 1)
+theme_override_font_sizes/font_size = 14
+text = "★ NEW JOURNAL BEHAVIOR LOGGED!"
+
+[node name="BreakdownLabel" type="Label" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "Clarity 30/35 · Behavior 22/25 · Comp 20/25 · Ethics 15/15"
+autowrap_mode = 3
+
+[node name="FeedbackLabel" type="Label" parent="SafeMargin/HudLayout/PhotoGradeCard/GradeCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.90, 0.82, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Peaceful field observation."
+autowrap_mode = 3
+
+[node name="CrosshairDot" type="Control" parent="SafeMargin/HudLayout"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_cross")
+
+[node name="InteractPill" type="PanelContainer" parent="SafeMargin/HudLayout"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -110.0
+offset_right = 210.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="InteractLabel" type="Label" parent="SafeMargin/HudLayout/InteractPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.52, 1)
+theme_override_font_sizes/font_size = 15
+text = "[G] Talk to Dr. Maya Lin"
+horizontal_alignment = 1
+
+[node name="ContextPill" type="PanelContainer" parent="SafeMargin/HudLayout"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -164.0
+offset_right = 280.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ContextRow" type="HBoxContainer" parent="SafeMargin/HudLayout/ContextPill"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TrackIcon" type="TextureRect" parent="SafeMargin/HudLayout/ContextPill/ContextRow"]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_track")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContextLabel" type="Label" parent="SafeMargin/HudLayout/ContextPill/ContextRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Fresh deer hoofprints heading north"
+
+[node name="BottomBar" type="HBoxContainer" parent="SafeMargin/HudLayout"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="StatusCard" type="PanelContainer" parent="SafeMargin/HudLayout/BottomBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatusCol" type="VBoxContainer" parent="SafeMargin/HudLayout/BottomBar/StatusCard"]
+custom_minimum_size = Vector2(265, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="StealthLabel" type="Label" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Standing · 1st-Person"
+
+[node name="StaminaRow" type="HBoxContainer" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="StamLbl" type="Label" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol/StaminaRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Stamina"
+
+[node name="StaminaBar" type="ProgressBar" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol/StaminaRow"]
+custom_minimum_size = Vector2(170, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="NoiseRow" type="HBoxContainer" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="EyeIcon" type="TextureRect" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol/NoiseRow"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_eye")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NoiseLbl" type="Label" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol/NoiseRow"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Noise"
+
+[node name="NoiseBar" type="ProgressBar" parent="SafeMargin/HudLayout/BottomBar/StatusCard/StatusCol/NoiseRow"]
+custom_minimum_size = Vector2(170, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+value = 0.0
+show_percentage = false
+
+[node name="BottomSpacer" type="Control" parent="SafeMargin/HudLayout/BottomBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ControlsCard" type="PanelContainer" parent="SafeMargin/HudLayout/BottomBar"]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="ControlsLabel" type="Label" parent="SafeMargin/HudLayout/BottomBar/ControlsCard"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.86, 0.96)
+theme_override_font_sizes/font_size = 14
+text = "Space: Jump · C: Crouch · RMB/F: Aim · G: Interact · M: Map · J: Journal · E: Bag"
+
+[node name="ViewfinderLayer" type="CanvasLayer" parent="."]
+layer = 9
+visible = false
+
+[node name="LensShaderRect" type="ColorRect" parent="ViewfinderLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ViewfinderRoot" type="Control" parent="ViewfinderLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopMask" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 36.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.02, 0.78)
+
+[node name="BottomMask" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.02, 0.78)
+
+[node name="LeftMask" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 36.0
+offset_right = 48.0
+offset_bottom = -38.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.02, 0.72)
+
+[node name="RightMask" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = 36.0
+offset_bottom = -38.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.02, 0.72)
+
+[node name="GridV1" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchor_left = 0.333
+anchor_right = 0.333
+anchor_bottom = 1.0
+offset_top = 36.0
+offset_right = 1.0
+offset_bottom = -38.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.22)
+
+[node name="GridV2" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchor_left = 0.667
+anchor_right = 0.667
+anchor_bottom = 1.0
+offset_top = 36.0
+offset_right = 1.0
+offset_bottom = -38.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.22)
+
+[node name="GridH1" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchor_top = 0.333
+anchor_right = 1.0
+anchor_bottom = 0.333
+offset_left = 48.0
+offset_right = -48.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.22)
+
+[node name="GridH2" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchor_top = 0.667
+anchor_right = 1.0
+anchor_bottom = 0.667
+offset_left = 48.0
+offset_right = -48.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.22)
+
+[node name="CenterReticle" type="Control" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -24.0
+offset_right = 34.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TL_H" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 0
+offset_right = 14.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="TL_V" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 0
+offset_right = 2.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="TR_H" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -14.0
+offset_bottom = 2.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="TR_V" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -2.0
+offset_bottom = 14.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BL_H" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_right = 14.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BL_V" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -14.0
+offset_right = 2.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BR_H" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -14.0
+offset_top = -2.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BR_V" type="ColorRect" parent="ViewfinderLayer/ViewfinderRoot/CenterReticle"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="TopTelemetry" type="HBoxContainer" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 60.0
+offset_top = 6.0
+offset_right = -60.0
+offset_bottom = 30.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ZoomLabel" type="Label" parent="ViewfinderLayer/ViewfinderRoot/TopTelemetry"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "LENS 70mm / 110mm"
+
+[node name="FocusLabel" type="Label" parent="ViewfinderLayer/ViewfinderRoot/TopTelemetry"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "FOCUS 75%"
+
+[node name="LightLabel" type="Label" parent="ViewfinderLayer/ViewfinderRoot/TopTelemetry"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "GOLDEN MORNING"
+
+[node name="BottomTelemetry" type="Label" parent="ViewfinderLayer/ViewfinderRoot"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.90, 0.80, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "[LMB / Space] Capture Photo   ·   [Wheel / + -] Zoom   ·   [Q] Steady & Focus   ·   [RMB / F] Lower Lens"
+horizontal_alignment = 1
+
+[node name="ShutterFlash" type="ColorRect" parent="ViewfinderLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

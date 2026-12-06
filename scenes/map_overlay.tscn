@@ -1,0 +1,130 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/map_overlay.gd" id="1_map"]
+[ext_resource type="Script" path="res://scripts/map_canvas.gd" id="2_canvas"]
+[ext_resource type="Texture2D" path="res://assets/ui/parchment_map_bg.png" id="3_parch"]
+
+[node name="MapOverlay" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+visible = false
+script = ExtResource("1_map")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.04, 0.68)
+
+[node name="CenterWrap" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapPanel" type="PanelContainer" parent="CenterWrap"]
+custom_minimum_size = Vector2(840, 536)
+layout_mode = 2
+
+[node name="RootCol" type="VBoxContainer" parent="CenterWrap/MapPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterWrap/MapPanel/RootCol"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterWrap/MapPanel/RootCol/HeaderRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Hand-Drawn Field Map · Wild Lens Valley"
+
+[node name="Spacer" type="Control" parent="CenterWrap/MapPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubtitleLabel" type="Label" parent="CenterWrap/MapPanel/RootCol/HeaderRow"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 13
+text = "Survey Sketch by Dr. Maya Lin · Scale 1 : 2,500"
+
+[node name="BodyRow" type="HBoxContainer" parent="CenterWrap/MapPanel/RootCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ParchmentFrame" type="Control" parent="CenterWrap/MapPanel/RootCol/BodyRow"]
+custom_minimum_size = Vector2(540, 440)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ParchmentBg" type="TextureRect" parent="CenterWrap/MapPanel/RootCol/BodyRow/ParchmentFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_parch")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MapCanvas" type="Control" parent="CenterWrap/MapPanel/RootCol/BodyRow/ParchmentFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_canvas")
+
+[node name="SideCol" type="VBoxContainer" parent="CenterWrap/MapPanel/RootCol/BodyRow"]
+custom_minimum_size = Vector2(238, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatusBox" type="PanelContainer" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol"]
+layout_mode = 2
+
+[node name="StatusVBox" type="VBoxContainer" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol/StatusBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RegionLabel" type="Label" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol/StatusBox/StatusVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Region: Entry Camp Ridge"
+autowrap_mode = 3
+
+[node name="BearingLabel" type="Label" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol/StatusBox/StatusVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Bearing: N (000°)\nWind: ENE · 7 kt"
+
+[node name="LegendHeader" type="Label" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Cartography Key"
+
+[node name="LegendBody" type="Label" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+text = "• Red Pin & Cone: Your position & compass heading.
+• Dashed Path: Stone trail from Base Camp (Maya, Tariq, Kavi) into the Sunlit Meadow.
+• Wooden Bridge: East river crossing to Lookout Ridge.
+• Bamboo Grove (NW), Ancient Banyan (N), & Lookout Ridge (NE): Habitat zones for Chapters 3–5."
+autowrap_mode = 3
+
+[node name="StoryButton" type="Button" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol"]
+layout_mode = 2
+text = "Story & Chapters [N]"
+
+[node name="CloseButton" type="Button" parent="CenterWrap/MapPanel/RootCol/BodyRow/SideCol"]
+layout_mode = 2
+text = "Close Map [M]"
